@@ -1,0 +1,9 @@
+# Optional proxy pool. One proxy per line: host:port or host:port:user:pass
+# Engines that need a stable US IP (Startpage, Bing geo correction) use the
+# current pool entry when no per-call proxy is passed.
+#
+# Copy to `isp-proxies.txt` (gitignored) and fill in your own proxies.
+# Override the path with SENTINEL_SEARCH_PROXY_POOL_PATH.
+#
+# 203.0.113.10:8080
+# 203.0.113.11:8080:username:password

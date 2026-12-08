@@ -1,0 +1,48 @@
+{
+  "name": "multi-search-mcp",
+  "version": "0.3.10",
+  "description": "Multi-engine web search aggregator and MCP server for AI agents. Merges results from several engines, extracts pages to clean markdown, and caches everything in SQLite.",
+  "main": "index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "multi-search": "bin/multi-search.js"
+  },
+  "scripts": {
+    "start": "node src/mcp/server.js",
+    "doctor": "node doctor.js",
+    "lint": "eslint .",
+    "test": "node smoke.js",
+    "test:smoke": "node smoke.js",
+    "test:engines": "node tests/run-engine-tests.js",
+    "test:mcp": "node tests/mcp-protocol.test.js",
+    "test:all": "npm run test:smoke && npm run test:engines && npm run test:mcp"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "search",
+    "aggregator",
+    "claude",
+    "ai-agents",
+    "readability"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@libsql/client": "^0.17.3",
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@mozilla/readability": "^0.6.0",
+    "jsdom": "^29.1.1",
+    "turndown": "^7.2.4",
+    "undici": "^8.1.0",
+    "zod": "^4.4.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "eslint": "^9.39.4",
+    "globals": "^17.4.0"
+  }
+}

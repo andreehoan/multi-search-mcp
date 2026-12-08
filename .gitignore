@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+*.swp
+*.tmp
+*.log
+.env
+.env.local
+coverage/
+.cache/
+tests/fixtures/_recorded/
+
+# Proxy lists contain credentials — never commit. Example template ships
+# committed; the real list is sourced from operator data and stays local.
+data/isp-proxies.txt
+data/*-proxies.txt
+!data/isp-proxies.txt.example
