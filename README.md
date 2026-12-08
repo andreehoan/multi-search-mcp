@@ -10,6 +10,8 @@ I directed the work with AI coding agents (Claude Code) and did not hand-write t
 
 ## Quick start
 
+Requires Node.js 22 or later.
+
 ```bash
 npm install
 npm run test:all                       # smoke + 58 unit tests + MCP protocol test
@@ -85,7 +87,7 @@ When half or more of the engines fail, the response says so (`degraded: true`), 
 - `npm run test:engines`: 58 offline unit tests for parsers, cache keys, filters, citations, metadata and extraction
 - `npm run test:mcp`: starts the server and checks the MCP handshake, tool list and a tool call
 
-CI runs lint, the unit tests and the MCP test on Node 18, 20 and 22. The live smoke test also runs there but can't fail the build, because DuckDuckGo often challenges cloud CI addresses.
+CI runs lint, the unit tests and the MCP test on Node 22 and 24. The live smoke test also runs there but can't fail the build, because DuckDuckGo often challenges cloud CI addresses.
 
 ## License
 
