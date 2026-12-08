@@ -8,7 +8,7 @@ on:
 
 jobs:
   ci:
-    name: Lint · Smoke · MCP
+    name: Lint · Tests · MCP
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -26,7 +26,12 @@ jobs:
           npm_config_optional: 'false'
       - name: Lint
         run: npm run lint
-      - name: Smoke (DDG via undici, ~5s)
+      - name: Unit tests (offline)
+        run: SENTINEL_HTTP_BACKEND=undici npm run test:engines
+      # Live query. DuckDuckGo often challenges cloud CI IP ranges (HTTP 202),
+      # so a failure here is reported but doesn't fail the build.
+      - name: Smoke (live DuckDuckGo query)
+        continue-on-error: true
         run: SENTINEL_HTTP_BACKEND=undici npm run test:smoke
       - name: MCP protocol test
         run: SENTINEL_HTTP_BACKEND=undici node tests/mcp-protocol.test.js

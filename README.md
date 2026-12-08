@@ -85,7 +85,7 @@ When half or more of the engines fail, the response says so (`degraded: true`), 
 - `npm run test:engines`: 58 offline unit tests for parsers, cache keys, filters, citations, metadata and extraction
 - `npm run test:mcp`: starts the server and checks the MCP handshake, tool list and a tool call
 
-CI runs lint, the smoke test and the MCP test on Node 18, 20 and 22.
+CI runs lint, the unit tests and the MCP test on Node 18, 20 and 22. The live smoke test also runs there but can't fail the build, because DuckDuckGo often challenges cloud CI addresses.
 
 ## License
 
