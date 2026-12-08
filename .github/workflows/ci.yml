@@ -20,10 +20,9 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
       # CI uses the undici backend (no native TLS-impersonation dependency).
-      - name: Install dependencies (skip optional)
-        run: npm install --no-optional --no-audit --no-fund
-        env:
-          npm_config_optional: 'false'
+      # Optional deps must install: libsql ships its native binary as one.
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
       - name: Lint
         run: npm run lint
       - name: Unit tests (offline)
